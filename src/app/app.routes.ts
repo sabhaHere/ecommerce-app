@@ -11,6 +11,10 @@ export const routes: Routes = [
         loadComponent:() =>import ('./pages/product-grid/product-grid'),
     },
     {
+        path:'product/:productId',
+        loadComponent:()=>import ('./pages/view-product-details/view-product-details'),
+    },
+    {
         path: 'wishlist',
         loadComponent:() =>import ('./pages/wishlist/wishlist'),
     },

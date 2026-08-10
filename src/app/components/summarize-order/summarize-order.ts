@@ -7,6 +7,10 @@ import { ViewPanel } from '../../directives/view-panel';
   imports: [ViewPanel],
   template: `<div appViewPanel>
     <h2 class="text-2xl font-bold mb-4">Order Summary</h2>
+    <div class="space-y-2 border-b pb-4">
+      <ng-content select="[checkoutItems]"/>
+
+    </div>
     <div class="space-y-3 text-lg pt-4 border-t">
       <div class="flex justify-between">
         <span class="text-lg font-bold"> Sub Total</span>

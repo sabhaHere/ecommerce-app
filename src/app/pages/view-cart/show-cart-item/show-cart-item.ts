@@ -11,7 +11,7 @@ import { MatIconButton } from "@angular/material/button";
   template: `
   <div class="grid grid-cols-3 grid-cols-[3fr_1fr_1fr]"> 
     <div class="flex items-center gap-4">
-      <img [src]="product().product.imageUrl" class="w-24 h-24 rounded-lg object-cover"/>
+      <img [src]="product().product.imageUrl" class="w-24 h-24 rounded-lg object-cover" [style.view-transition-name]="'product-image-' + product().product.id"/>
       <div>
         <div class="text-gray-400 text-lg font-semibold tracking-wide">{{product().product.name}}</div>
         <div class="text-gray text-lg">\$ {{product().product.price}}</div>

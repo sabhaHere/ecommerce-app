@@ -32,7 +32,7 @@ import { WishlistButton } from "../../components/wishlist-button/wishlist-button
         <div div class="responsive-grid">
           @for(product of store.filteredProducts();track product.id){
             <app-product-card [product]="product" (addToCart)="addToCartClicked($event)">
-               <app-wishlist-button class="!absolute top-6 right-6" [product]="product"></app-wishlist-button>
+               <app-wishlist-button class="!absolute top-6 right-6" [product]="product" [style.view-transition-name]="'wishlist-button-' + product.id"></app-wishlist-button>
             </app-product-card>
           }
         </div>
