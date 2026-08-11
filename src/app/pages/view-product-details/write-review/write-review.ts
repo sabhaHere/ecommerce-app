@@ -7,6 +7,7 @@ import { MatInput } from "@angular/material/input";
 import { MatAnchor } from "@angular/material/button";
 import { productStore } from '../../../product.store';
 import { ViewPanel } from '../../../directives/view-panel';
+import { addReviewParams } from '../../../models/user-reviews';
 
 @Component({
   selector: 'app-write-review',
@@ -14,37 +15,42 @@ import { ViewPanel } from '../../../directives/view-panel';
   template: `<div appViewPanel>
     <h3 class="text-lg font-semibold text-gray-900">Write a Review</h3>
     <p class="text-sm text-gray-600 mb-4">Share your thoughts about this product.</p>
-    <form class="flex flex-col gap-4" [formGroup]="reviewForm">
-
-     <mat-form-field class="w-full mb-6">
+    <form class="flex flex-col gap-4" [formGroup]="reviewForm" (ngSubmit)="saveReview()">
+<div class="flex gap-4">
+     <mat-form-field>
       <mat-label>Title</mat-label>
-        <input matInput formControlName="title" type="text" placeholder="Enter Title"> 
+        <input matInput formControlName="Title" type="text" placeholder="Enter Title"> 
     </mat-form-field>
-
     <mat-form-field>
       <mat-select formControlName="rating">
          @for(option of ratingOptions();track option.value){
             <mat-option [value]="option.value">{{option.label}}</mat-option>
           }
       </mat-select>
-    </mat-form-field>
+   </mat-form-field>
+</div>
+    
 
-    <mat-form-field class="col-span-2">
+    
+     <mat-form-field class="col-span-2">
       <mat-label> Review</mat-label>
       <textarea placeholder="add your experience" formControlName="comments" matInput type="text" rows="4"></textarea>
     </mat-form-field>
       
-     <div class="flex">
-      <button matButton="filled" type="submit" [disabled]="store.loading()">
+     <div class="flex gap-2">
+      <button matButton="filled" type="submit" [disabled]="store.loading()" >
           {{store.loading() ? "Submitting Review":"Submit Review"}}
       </button>
-      <button matButton="filled" type="button" [disabled]="store.loading()" (click)="store.hideWriteReview()">
+      <button matButton="outlined" type="button" [disabled]="store.loading()" (click)="store.hideWriteReview()">
          Cancel
       </button>
      </div>
     </form>
   </div>`,
   styles: ``,
+  host:{
+    class:'block'
+  }
 })
 export class WriteReview {
   fb  = inject(NonNullableFormBuilder);
@@ -59,8 +65,14 @@ export class WriteReview {
   ])
 
   reviewForm = this.fb.group({
-    title: ['',Validators.required],
+    Title: ['',Validators.required],
     rating: [5,Validators.required],
     comments: ['',Validators.required]
   })
+
+  saveReview(){
+    if(this.reviewForm.invalid){this.reviewForm.markAllAsTouched();return}
+    const {Title,rating,comments} = this.reviewForm.value;
+    this.store.addReview({Title,rating,comments,} as addReviewParams);
+  }
 }

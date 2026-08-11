@@ -11,6 +11,7 @@ import { Router } from "@angular/router";
 import { SignUpDialogue } from "./components/sign-up-dialogue/sign-up-dialogue";
 import { Order } from "./models/order";
 import {withStorageSync} from '@angular-architects/ngrx-toolkit'
+import { addReviewParams, userReview } from "./models/user-reviews";
 
 export type ProductStoreState = {
     products:Product[];
@@ -501,6 +502,37 @@ export const productStore = signalStore(
         },
         hideWriteReview:()=>{
             patchState(store,{writeReview:false})
+        },
+        addReview:async({Title,comments,rating}:addReviewParams)=>{
+            patchState(store,{loading:true})
+            const product = store.products().find(p=>p.id === store.selectedProductId());
+            if(!product){
+                patchState(store,{loading:false})
+                return
+            }
+            const review:userReview ={
+                    id:crypto.randomUUID(),
+                    userImageUrl : 'https://images.unsplash.com/photo-1507003211169-0a5d0157b994',
+                    productid:product.id,
+                    userName:store.user()?.name || 'Anonymous', 
+                    comments,
+                    rating,
+                    reviewDate:new Date(),
+                    Title
+            }
+
+            const updatedProduct = produce(store.products(),(draft)=>{
+                const index = draft.findIndex(p=>p.id ===product.id);
+                draft[index].reviews.push(review);
+                draft[index].rating = Math.round((  draft[index].reviews.reduce((acc,r)=>acc + r.rating,0) / draft[index].reviews.length) * 10) / 10;
+                draft[index].reviewCount = draft[index].reviews.length;
+
+            }
+        );
+        await new Promise((resolve)=> setTimeout(resolve,1000));
+        patchState(store,{loading:false,products:updatedProduct,writeReview:false});
+        toaster.success('Review Added Successfully')
+
         }
     }))
 

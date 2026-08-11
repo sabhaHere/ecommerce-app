@@ -9,3 +9,5 @@ export type userReview = {
     Title:string;
 
 }
+
+export type addReviewParams=Pick<userReview,'Title'|'comments'|'rating'>
