@@ -1,10 +1,10 @@
 import { Routes } from '@angular/router';
 
 export const routes: Routes = [
-    {
+      {
         path: '',
         pathMatch: 'full',
-        redirectTo: 'products/all',
+        loadComponent: () => import('./pages/home/home'),
     },
     {
         path: 'products/:category',

@@ -27,6 +27,14 @@ import { WishlistButton } from "../../components/wishlist-button/wishlist-button
     </mat-sidenav>
     <mat-sidenav-content class="bg-gray-100 p-4 h-full">
       <div class="">
+        @if (selectedCategory(); as categoryItem) {
+          <img
+            class="mb-4 h-32 w-full object-cover rounded-lg"
+            [src]="categoryItem.imageUrl"
+            [alt]="categoryItem.name"
+            [style.view-transition-name]="'category-image-' + categoryItem.id"
+          />
+        }
         <h2 class="text-2xl font-bold mb-1 capitalize">{{ category() }}</h2>
         <p class="text-gray-600 mb-4">{{store.filteredProducts().length}} products found</p>
         <div div class="responsive-grid">
@@ -47,6 +55,9 @@ export default class ProductGrid {
 category = input<string>('all');
 categories = signal<string[]>(['all','tops','dresses','bottoms','shoes','accessories']);
 store = inject(productStore)
+selectedCategory = computed(() =>
+  this.store.categories().find(categoryItem => categoryItem.id === this.category())
+);
 
 constructor(){
   this.store.setCategory(this.category)
